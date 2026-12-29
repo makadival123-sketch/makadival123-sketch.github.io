@@ -445,6 +445,7 @@ nav{gap:2px}nav button{font-size:.72em;padding:8px 2px}
 .nrow{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;border-bottom:1px solid #c99a3555;padding:6px 0}.nrow button{padding:6px 8px;margin:0;font-size:.85em}
 #net{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
 progress{width:100%;height:16px;accent-color:#c99a35}.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #c99a3555}
+.stat input{width:auto!important;margin:0!important;padding:4px!important}
 </style></head><body><main>
 <h1>Ilm ka Safar</h1><div>Padhiye, test dijiye, kitab paaiye.</div>
 <nav><button id="nb" aria-pressed="true">Kitabein</button><button id="nv" aria-pressed="false">Videos</button></nav>
@@ -889,5 +890,15 @@ x.fillStyle=N;[-1,1].forEach(s=>{x.beginPath();x.moveTo(800+s*10,950);x.lineTo(8
 x.fillStyle=G;x.beginPath();for(let i=0;i<48;i++){const r=i%2?86:98,q=i*Math.PI/24;x.lineTo(800+r*Math.cos(q),955+r*Math.sin(q))}x.fill();x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(800,955,70,0,7);x.stroke();T('10/10',967,'bold 40px serif','#fff',800);T('EXCELLENCE',1000,'16px serif','#fff',800);
 let h=0;for(const ch of o.n+o.t+o.d)h=(h*31+ch.charCodeAt(0))>>>0;T('Certificate No. IKS-'+h.toString(36).toUpperCase(),1048,'20px monospace','#666',330);
 const im=new Image();im.onload=()=>{x.drawImage(im,1300,130,170,219);x.strokeStyle=G;x.lineWidth=7;x.strokeRect(1300,130,170,219);ok(k)};im.src=o.p})};
+`Masjid ke waqt|Mosque timings|मस्जिद के वक़्त|મસ્જિદના સમય
+Masjid ke waqt save karein|Save mosque timings|मस्जिद के वक़्त सेव करें|મસ્જિદના સમય સેવ કરો`.split('\n').forEach(l=>{const a=l.split('|');TR[a[0]]={en:a[1],hi:a[2],gu:a[3]}});
+function when(date,k){const d=D(),m=(d.mt||[])[k];if(m){const x=new Date(date),[h,n]=m.split(':').map(Number);x.setHours(h,n,0,0);return x.getTime()}return d.loc?times(date,d.loc[0],d.loc[1])[k]:null}
+plan=function(){const d=D();if(!(window.Android&&Android.schedule))return;const off=d.off||[],a=[];for(let i=0;i<30;i++){const x=new Date();x.setDate(x.getDate()+i);NM.forEach((n,k)=>{const t=when(x,k);if(t&&t>Date.now()&&!off.includes(k))a.push(Math.round(t)+','+n)})}Android.schedule(a.join(';'))};
+const autoNamaz=namaz;namaz=function(){autoNamaz();const d=D(),mt=d.mt||[];[...V.querySelectorAll('.nrow span')].forEach((s,k)=>{const t=when(new Date(),k);s.textContent=(t?fmt(t):'--:--')+(mt[k]?' 🕌':'')});
+const c=el('div','',null,'box');V.insertBefore(c,V.children[1]);el('h2','Masjid ke waqt',c);el('p','Apne mohalle ki masjid ka waqt bharein. Khaali chhodenge to andaazan waqt chalega.',c);
+const inp=NM.map((n,k)=>{const r=el('div','',c,'stat');el('b',n,r);const i=el('input','',r);i.type='time';i.value=mt[k]||'';i.setAttribute('aria-label',n);return i});const m=el('p','',c);
+btn('Masjid ke waqt save karein',()=>{const x=D();x.mt=inp.map(i=>i.value);put(x);plan();namaz()},c,'fill')};
+nn.onclick=()=>namaz();
+const ring=sp.querySelector('.ring');ring.setAttribute('fill','#fff');ring.setAttribute('stroke','#0f5c4d');ring.setAttribute('stroke-width','4');sp.querySelector('g').setAttribute('fill','#0f5c4d');
 start();
 </script></body></html>
